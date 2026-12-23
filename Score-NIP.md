@@ -37,6 +37,7 @@ Game scores are published using kind `30762` events with the following structure
 - `p`: Hex-encoded public key of the player who achieved this score
 - `game`: Unique identifier for the specific game (e.g., "blockstr", "tetris", "chess")
 - `score`: Numerical score achieved (as string)
+- `alt`: Human-readable plain-text summary of the score per NIP-31, in the form `Game score: <score> in <game-name>` (e.g. `Game score: 15420 in blockstr`). Kind `30762` is unknown to generic Nostr clients, so they rely on this tag to show what the event is.
 
 # Optional Tags
 
@@ -46,7 +47,6 @@ Game scores are published using kind `30762` events with the following structure
 - `duration`: Game duration in seconds (as string)
 - `version`: Version of the game client
 - `referee`: Hex-encoded public key of the person that refereed the match
-- `alt`: Human-readable description per NIP-31
 
 # Implementation Notes
 

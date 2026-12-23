@@ -5,6 +5,7 @@ import { dirname, join } from 'path';
 import { finalizeEvent } from 'nostr-tools';
 import { hexToBytes } from '@noble/hashes/utils.js';
 import { nip19 } from 'nostr-tools';
+import { buildScoreEventTemplate } from './scoreEvent.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -116,28 +117,14 @@ app.post('/api/sign-score', async (req, res) => {
     }
 
     // Create unsigned event
-    const unsignedEvent = {
-      kind: 30762,
-      created_at: Math.floor(Date.now() / 1000),
-      content: "",
-      tags: [
-        ["d", sessionId],
-        ["p", playerPubkey],
-        ["game", "blockstr"],
-        ["i", "https://blockstr.io"],
-        ["k", "web"],
-        ["score", score.toString()],
-        ["state", "final"],
-        ["difficulty", difficulty],
-        ["duration", duration.toString()],
-        ["blocks", blocks.toString()],
-        ["version", "1.0.0"],
-        ["genre", "puzzle"],
-        ["genre", "retro"],
-        ["genre", "arcade"],
-        ["alt", `Game score: ${score} in blockstr`]
-      ]
-    };
+    const unsignedEvent = buildScoreEventTemplate({
+      sessionId,
+      playerPubkey,
+      score,
+      difficulty,
+      duration,
+      blocks,
+    });
 
     // Sign with Blockstr's private key
     const signedEvent = finalizeEvent(unsignedEvent, privateKeyBytes);

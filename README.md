@@ -128,7 +128,7 @@ Blockstr implements a dual-score system with Bitcoin integration:
 - **Kind 30762**: Addressable/replaceable game score events
 - **Signed by**: Blockstr's bunker key (game provider)
 - **Player Reference**: Player pubkey in p-tag
-- **Required Tags**: d (identifier), p (player), game, score
+- **Required Tags**: d (identifier), p (player), game, score, alt (NIP-31)
 - **Optional Tags**: state, match, difficulty, duration, version, referee, genre
 - **Leaderboards**: Query and rank scores across the network
 - **Verification**: Cryptographic proof of game completion (signed by game)
